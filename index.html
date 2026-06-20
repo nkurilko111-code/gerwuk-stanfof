@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+    <title>Gerwuk Standoff - Официальный сайт</title>
+    <style>
+        :root {
+            --bg: #0a0a0f;
+            --panel: #141428;
+            --border: #252545;
+            --accent: #ff4444;
+            --gold: #ffcc00;
+            --green: #44ff44;
+            --blue: #4488ff;
+            --text: #e0e0e0;
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* ============ ШАПКА ============ */
+        #header {
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        #logo {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+
+        #logo span {
+            color: var(--accent);
+        }
+
+        #balance {
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            color: #000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #nav {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: rgba(255, 68, 68, 0.15);
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        /* ============ КОНТЕНТ ============ */
+        #content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ КАРТОЧКИ ============ */
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 500px) {
+            .grid-4 {
+                grid-template-columns: 1fr 1fr;
+            }
+            .grid-3 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ============ КНОПКИ ============ */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-red {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffcc00, #ff8800);
+            color: #000;
+        }
+
+        .btn-blue {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .btn-green {
+            background: #22aa44;
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: #aaa;
+        }
+
+        /* ============ ИГРОВОЙ БЛОК ============ */
+        #gameWrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+        }
+
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #111122;
+        }
+
+        #gameHUD {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        #gameHealthBar {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            width: 80px;
+            height: 7px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        #gameHealthFill {
+            height: 100%;
+            background: #ff3333;
+            width: 100%;
+            transition: width 0.3s;
+        }
+
+        #gameScore {
+            position: absolute;
+            top: 8px;
+            right: 10px;
+            color: #ffcc00;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        #gameMoveBtns {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            display: grid;
+            grid-template-columns: 28px 28px 28px;
+            grid-template-rows: 28px 28px 28px;
+            gap: 2px;
+            z-index: 20;
+            pointer-events: auto;
+        }
+
+        .gbtn {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.1s;
+            grid-column: 2;
+        }
+        .gbtn:active {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .gbtn.gu {
+            grid-column: 2;
+            grid-row: 1;
+        }
+        .gbtn.gl {
+            grid-column: 1;
+            grid-row: 2;
+        }
+        .gbtn.gr {
+            grid-column: 3;
+            grid-row: 2;
+        }
+        .gbtn.gd {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        #gameShootBtn {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(200, 30, 30, 0.3);
+            border: 2px solid rgba(255, 60, 60, 0.5);
+            color: #fff;
+            font-size: 9px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 20;
+            pointer-events: auto;
+            transition: all 0.1s;
+        }
+        #gameShootBtn:active {
+            background: rgba(255, 50, 50, 0.6);
+            transform: scale(0.9);
+        }
+
+        #gameOverOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 30;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        #gameOverOverlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #gameOverOverlay h2 {
+            color: #ff3333;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        #gameOverOverlay p {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        #gameOverOverlay button {
+            padding: 8px 20px;
+            background: #ffcc00;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #000;
+        }
+
+        /* ============ МАГАЗИН ============ */
+        .shop-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .shop-item:hover {
+            border-color: var(--gold);
+            background: rgba(255, 204, 0, 0.05);
+        }
+        .shop-item.owned {
+            border-color: #44ff44;
+            background: rgba(68, 255, 68, 0.05);
+        }
+        .shop-preview {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            margin: 0 auto 6px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        .shop-name {
+            font-size: 10px;
+            color: #fff;
+            font-weight: bold;
+        }
+        .shop-price {
+            font-size: 10px;
+            color: #ffcc00;
+            margin-top: 3px;
+        }
+        .shop-rarity {
+            font-size: 8px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        .rarity-common {
+            color: #aaa;
+        }
+        .rarity-rare {
+            color: #4488ff;
+        }
+        .rarity-epic {
+            color: #aa44ff;
+        }
+        .rarity-legendary {
+            color: #ffaa00;
+        }
+
+        /* ============ КЕЙСЫ ============ */
+        #caseAnimation {
+            text-align: center;
+            padding: 20px;
+        }
+        #caseBox {
+            font-size: 60px;
+            animation: caseShake 0.5s ease-in-out 3;
+            cursor: pointer;
+            display: inline-block;
+        }
+        @keyframes caseShake {
+            0%,
+            100% {
+                transform: rotate(0);
+            }
+            25% {
+                transform: rotate(-15deg);
+            }
+            75% {
+                transform: rotate(15deg);
+            }
+        }
+        #caseReward {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+            min-height: 25px;
+        }
+
+        /* ============ ТАБЛИЦЫ ============ */
+        .table-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+        .table-row.header {
+            color: #aaa;
+            font-weight: bold;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        .table-row.you {
+            background: rgba(255, 204, 0, 0.08);
+            border-radius: 5px;
+            padding: 8px 5px;
+        }
+        .rank-1 {
+            color: #ffcc00;
+        }
+        .rank-2 {
+            color: #ccc;
+        }
+        .rank-3 {
+            color: #cd7f32;
+        }
+
+        /* ============ ЧАТ ============ */
+        #chatMessages {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+        .chat-msg {
+            padding: 3px 0;
+        }
+        .chat-nick {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+        .chat-system {
+            color: #ff4444;
+            font-style: italic;
+        }
+        #chatInput {
+            display: flex;
+            gap: 5px;
+        }
+        #chatInput input {
+            flex: 1;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 12px;
+        }
+        #chatInput button {
+            padding: 8px 15px;
+            background: var(--blue);
+            border: none;
+            border-radius: 15px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        /* ============ СТАТИСТИКА ============ */
+        .stat-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 12px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .stat-label {
+            font-size: 10px;
+            color: #aaa;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
+
+        /* ============ МОДАЛКИ ============ */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            animation: fadeIn 0.2s ease;
+        }
+        .modal {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        .modal h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .modal input {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        /* ============ ПРОКРУТКА ============ */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ ШАПКА ============ -->
+    <div id="header">
+        <div id="logo">GERWUK<span>.</span>GG</div>
+        <div id="balance">🪙 <span id="coinsDisplay">500</span></div>
+        <div id="nav">
+            <button class="nav-btn active" data-page="home">🏠 Главная</button>
+            <button class="nav-btn" data-page="game">🎮 Играть</button>
+            <button class="nav-btn" data-page="shop">🛒 Магазин</button>
+            <button class="nav-btn" data-page="cases">🎁 Кейсы</button>
+            <button class="nav-btn" data-page="rating">🏆 Рейтинг</button>
+            <button class="nav-btn" data-page="forum">💬 Форум</button>
+            <button class="nav-btn" data-page="profile">👤 Профиль</button>
+        </div>
+    </div>
+
+    <!-- ============ КОНТЕНТ ============ -->
+    <div id="content">
+
+        <!-- ГЛАВНАЯ -->
+        <div class="page active" id="page-home">
+            <div class="card">
+                <h3>🔥 ДОБРО ПОЖАЛОВАТЬ НА GERWUK.GG</h3>
+                <p style="color:#aaa;font-size:13px;margin-bottom:10px;">
+                    Официальный сайт многопользовательского шутера от компании Gerwuk.
+                    Сражайтесь с другими игроками, открывайте кейсы, покупайте скины и поднимайтесь в рейтинге!
+                </p>
+                <div class="grid-3">
+                    <div class="stat-card">
+                        <div class="stat-value" id="homeOnline">847</div>
+                        <div class="stat-label">Онлайн</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="homePlayers">12,450</div>
+                        <div class="stat-label">Игроков</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="homeGames">5,280</div>
+                        <div class="stat-label">Матчей</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>📢 НОВОСТИ</h3>
+                <div style="color:#aaa;font-size:12px;">
+                    <p>🆕 <b>Обновление v2.0</b> — Добавлен магазин скинов и система кейсов!</p>
+                    <p>🎯 <b>Новая карта</b> — Город доступен для игры</p>
+                    <p>🏆 <b>Турнир</b> — Регистрируйтесь в еженедельном турнире</p>
+                    <p>💎 <b>Промокод</b> — Используйте GERWUK2024 для 100 монет</p>
+                </div>
+            </div>
+
+            <button class="btn btn-red" onclick="switchPage('game')" style="width:100%;padding:15px;font-size:16px;">
+                🎮 ИГРАТЬ СЕЙЧАС
+            </button>
+        </div>
+
+        <!-- ИГРА -->
+        <div class="page" id="page-game">
+            <div id="gameWrapper">
+                <canvas id="gameCanvas"></canvas>
+                <div id="gameHUD">
+                    <div id="gameHealthBar"><div id="gameHealthFill"></div></div>
+                    <div id="gameScore">Волна: 1 | Убито: 0</div>
+                </div>
+                <div id="gameMoveBtns">
+                    <div class="gbtn gu" id="gUp">▲</div>
+                    <div class="gbtn gl" id="gLeft">◄</div>
+                    <div class="gbtn gr" id="gRight">►</div>
+                    <div class="gbtn gd" id="gDown">▼</div>
+                </div>
+                <button id="gameShootBtn">ОГОНЬ</button>
+                <div id="gameOverOverlay">
+                    <h2>ВЫ ПОГИБЛИ</h2>
+                    <p>Убито: <span id="finalKills">0</span> | Волна: <span id="finalWave">1</span></p>
+                    <button onclick="restartGame()">ИГРАТЬ СНОВА</button>
+                </div>
+            </div>
+            <p style="text-align:center;color:#aaa;font-size:11px;">
+                Управление: WASD/стрелки — движение, клик/пробел — стрельба, R — перезарядка
+            </p>
+        </div>
+
+        <!-- МАГАЗИН -->
+        <div class="page" id="page-shop">
+            <div class="card">
+                <h3>🛒 МАГАЗИН СКИНОВ</h3>
+                <p style="color:#aaa;font-size:11px;margin-bottom:10px;">Ваш баланс: 🪙 <span id="shopBalance">500</span></p>
+                <div class="grid-4" id="shopItems"></div>
+            </div>
+        </div>
+
+        <!-- КЕЙСЫ -->
+        <div class="page" id="page-cases">
+            <div class="card" id="caseAnimation">
+                <h3>🎁 ОТКРЫТИЕ КЕЙСА</h3>
+                <p style="color:#aaa;font-size:11px;margin-bottom:10px;">Стоимость: 100 🪙 | Баланс: <span id="caseBalance">500</span></p>
+                <div id="caseBox" onclick="openCase()">📦</div>
+                <div id="caseReward"></div>
+                <button class="btn btn-gold" onclick="openCase()" style="margin-top:10px;">
+                    🎁 ОТКРЫТЬ КЕЙС (100 🪙)
+                </button>
+            </div>
+        </div>
+
+        <!-- РЕЙТИНГ -->
+        <div class="page" id="page-rating">
+            <div class="card">
+                <h3>🏆 ТОП ИГРОКОВ</h3>
+                <div class="table-row header"><span>#</span><span>Игрок</span><span>Очки</span><span>Побед</span></div>
+                <div id="ratingTable"></div>
+            </div>
+        </div>
+
+        <!-- ФОРУМ / ЧАТ -->
+        <div class="page" id="page-forum">
+            <div class="card">
+                <h3>💬 ОБЩИЙ ЧАТ</h3>
+                <div id="chatMessages"></div>
+                <div id="chatInput">
+                    <input type="text" id="chatText" placeholder="Напишите сообщение..." maxlength="150">
+                    <button onclick="sendChat()">➤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРОФИЛЬ -->
+        <div class="page" id="page-profile">
+            <div class="card" style="text-align:center;">
+                <div id="profileSkin" style="width:60px;height:60px;border-radius:15px;margin:0 auto 10px;background:#3366cc;border:3px solid #ffcc00;"></div>
+                <h3 id="profileName">Gerwuk_Player</h3>
+                <p style="color:#aaa;font-size:11px;">ID: <span id="profileId">---</span></p>
+                <button class="btn btn-outline" onclick="showNickModal()" style="margin-top:8px;">✏️ Сменить ник</button>
+            </div>
+            <div class="grid-2">
+                <div class="stat-card"><div class="stat-value" id="profileKills">0</div><div class="stat-label">Убийств</div></div>
+                <div class="stat-card"><div class="stat-value" id="profileDeaths">0</div><div class="stat-label">Смертей</div></div>
+                <div class="stat-card"><div class="stat-value" id="profileWins">0</div><div class="stat-label">Побед</div></div>
+                <div class="stat-card"><div class="stat-value" id="profileCoins">500</div><div class="stat-label">Монет</div></div>
+            </div>
+            <div class="card" style="margin-top:10px;">
+                <h3>🎨 МОИ СКИНЫ</h3>
+                <div class="grid-4" id="mySkins"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- МОДАЛКА СМЕНЫ НИКА -->
+    <div class="modal-overlay" id="nickModal" style="display:none;">
+        <div class="modal">
+            <h3>Сменить никнейм</h3>
+            <input type="text" id="nickInput" placeholder="Введите новый ник" maxlength="16">
+            <button class="btn btn-red" onclick="changeNick()">Сохранить</button>
+            <button class="btn btn-outline" onclick="document.getElementById('nickModal').style.display='none'" style="margin-top:5px;">Отмена</button>
+        </div>
+    </div>
+
+    <script>
+        // ============ БАЗА ДАННЫХ (LocalStorage) ============
+        const DEFAULT_DATA = {
+            nick: 'Gerwuk_Player',
+            coins: 500,
+            kills: 0,
+            deaths: 0,
+            wins: 0,
+            ownedSkins: ['default'],
+            activeSkin: 'default',
+            inventory: [],
+        };
+
+        function loadData() {
+            try {
+                const raw = localStorage.getItem('gerwuk_data');
+                return raw ? { ...DEFAULT_DATA, ...JSON.parse(raw) } : { ...DEFAULT_DATA };
+            } catch { return { ...DEFAULT_DATA }; }
+        }
+
+        function saveData(data) {
+            localStorage.setItem('gerwuk_data', JSON.stringify(data));
+        }
+
+        let userData = loadData();
+
+        // ============ СКИНЫ ============
+        const SKINS = [
+            { id: 'default', name: 'Обычный', color: '#3366cc', rarity: 'common', price: 0 },
+            { id: 'fire', name: 'Огонь', color: '#ff4422', rarity: 'rare', price: 300 },
+            { id: 'gold', name: 'Золото', color: '#ffaa00', rarity: 'legendary', price: 1500 },
+            { id: 'neon', name: 'Неон', color: '#00ff88', rarity: 'epic', price: 800 },
+            { id: 'ice', name: 'Лёд', color: '#44ccff', rarity: 'epic', price: 800 },
+            { id: 'phantom', name: 'Фантом', color: '#8844ff', rarity: 'legendary', price: 1500 },
+            { id: 'blood', name: 'Кровь', color: '#cc0033', rarity: 'rare', price: 300 },
+            { id: 'carbon', name: 'Карбон', color: '#333344', rarity: 'common', price: 100 },
+            { id: 'emerald', name: 'Изумруд', color: '#00cc66', rarity: 'epic', price: 900 },
+            { id: 'ruby', name: 'Рубин', color: '#ff0066', rarity: 'legendary', price: 2000 },
+            { id: 'ocean', name: 'Океан', color: '#0066cc', rarity: 'rare', price: 350 },
+            { id: 'sunset', name: 'Закат', color: '#ff6644', rarity: 'rare', price: 350 },
+        ];
+
+        function getSkinById(id) { return SKINS.find(s => s.id === id) || SKINS[0]; }
+        function getActiveSkin() { return getSkinById(userData.activeSkin); }
+
+        // ============ РЕЙТИНГ (ИМИТАЦИЯ) ============
+        function getRating() {
+            const bots = [
+                { nick: 'Pro_Killer', score: 12450, wins: 450 },
+                { nick: 'Shadow_X', score: 10820, wins: 380 },
+                { nick: 'Headshot_99', score: 9340, wins: 320 },
+                { nick: 'Sniper_God', score: 7800, wins: 280 },
+                { nick: 'Rush_Master', score: 6200, wins: 200 },
+                { nick: 'Ace_Player', score: 5100, wins: 180 },
+                { nick: 'FlashBang', score: 4200, wins: 150 },
+                { nick: 'Smoke_Out', score: 3500, wins: 120 },
+            ];
+            const myScore = userData.kills * 10 + userData.wins * 50;
+            const all = [...bots, { nick: userData.nick, score: myScore, wins: userData.wins, isMe: true }];
+            all.sort((a, b) => b.score - a.score);
+            return all;
+        }
+
+        // ============ ЧАТ ============
+        let chatMessages = [];
+
+        function addChat(nick, msg, isSystem) {
+            chatMessages.push({ nick, msg, isSystem, time: Date.now() });
+            if (chatMessages.length > 100) chatMessages.shift();
+            renderChat();
+        }
+
+        function renderChat() {
+            const div = document.getElementById('chatMessages');
+            if (!div) return;
+            div.innerHTML = chatMessages.slice(-30).map(m =>
+                `<div class="chat-msg ${m.isSystem ? 'chat-system' : ''}">
+                    <span class="chat-nick">${m.nick}:</span> ${m.msg}
+                </div>`
+            ).join('');
+            div.scrollTop = div.scrollHeight;
+        }
+
+        // Авто-чат ботов
+        setInterval(() => {
+            const bots = ['Pro_Killer', 'Shadow_X', 'NoScope', 'Rush_B', 'Ace_Player'];
+            const msgs = ['gg wp!', 'nice shot', 'rush B!', 'изи', 'lol', '😎', '+rep', 'хорош'];
+            if (Math.random() < 0.4) {
+                addChat(
+                    bots[Math.floor(Math.random() * bots.length)],
+                    msgs[Math.floor(Math.random() * msgs.length)]
+                );
+            }
+        }, 8000);
+
+        // ============ НАВИГАЦИЯ ============
+        function switchPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            const page = document.getElementById('page-' + pageName);
+            if (page) page.classList.add('active');
+
+            const navBtn = document.querySelector(`[data-page="${pageName}"]`);
+            if (navBtn) navBtn.classList.add('active');
+
+            if (pageName === 'game') initGame();
+            if (pageName === 'shop') renderShop();
+            if (pageName === 'cases') updateCaseDisplay();
+            if (pageName === 'rating') renderRating();
+            if (pageName === 'profile') renderProfile();
+            if (pageName === 'forum') renderChat();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchPage(btn.dataset.page));
+        });
+
+        // ============ РЕНДЕР СТРАНИЦ ============
+        function renderShop() {
+            document.getElementById('shopBalance').textContent = userData.coins;
+            const grid = document.getElementById('shopItems');
+            grid.innerHTML = SKINS.map(s => {
+                const owned = userData.ownedSkins.includes(s.id);
+                const active = userData.activeSkin === s.id;
+                return `
+                    <div class="shop-item ${owned ? 'owned' : ''}" onclick="${owned ? (active ? '' : "equipSkin('" + s.id + "')") : "buySkin('" + s.id + "')"}">
+                        <div class="shop-preview" style="background:${s.color};${active?'border-color:#ffcc00;box-shadow:0 0 10px rgba(255,204,0,0.5);':''}"></div>
+                        <div class="shop-name">${s.name} ${active ? '✅' : ''}</div>
+                        <div class="shop-rarity rarity-${s.rarity}">${s.rarity}</div>
+                        <div class="shop-price">${owned ? 'Куплено' : '🪙 ' + s.price}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function buySkin(skinId) {
+            const skin = getSkinById(skinId);
+            if (userData.ownedSkins.includes(skinId)) return;
+            if (userData.coins < skin.price) {
+                alert('Недостаточно монет! Играйте и зарабатывайте.');
+                return;
+            }
+            userData.coins -= skin.price;
+            userData.ownedSkins.push(skinId);
+            saveData(userData);
+            renderShop();
+            updateAllCoins();
+            addChat('СИСТЕМА', `${userData.nick} купил скин "${skin.name}"`, true);
+        }
+
+        function equipSkin(skinId) {
+            userData.activeSkin = skinId;
+            saveData(userData);
+            renderShop();
+            renderProfile();
+        }
+
+        function openCase() {
+            if (userData.coins < 100) {
+                alert('Недостаточно монет! Нужно 100 🪙');
+                return;
+            }
+            userData.coins -= 100;
+            const box = document.getElementById('caseBox');
+            box.style.animation = 'none';
+            box.offsetHeight;
+            box.style.animation = 'caseShake 0.5s ease-in-out 3';
+
+            setTimeout(() => {
+                const rareSkins = SKINS.filter(s => s.rarity !== 'common');
+                const randomSkin = rareSkins[Math.floor(Math.random() * rareSkins.length)];
+
+                if (!userData.ownedSkins.includes(randomSkin.id)) {
+                    userData.ownedSkins.push(randomSkin.id);
+                }
+                userData.activeSkin = randomSkin.id;
+                saveData(userData);
+
+                const reward = document.getElementById('caseReward');
+                reward.textContent = `🎉 ${randomSkin.name} (${randomSkin.rarity})!`;
+                reward.style.color = randomSkin.color;
+                updateAllCoins();
+                updateCaseDisplay();
+                addChat('СИСТЕМА', `${userData.nick} открыл кейс и получил "${randomSkin.name}"!`, true);
+            }, 1500);
+        }
+
+        function updateCaseDisplay() {
+            document.getElementById('caseBalance').textContent = userData.coins;
+        }
+
+        function renderRating() {
+            const rating = getRating();
+            document.getElementById('ratingTable').innerHTML = rating.map((p, i) => {
+                const rankClass = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : (i === 2 ? 'rank-3' :
+                    ''));
+                const youClass = p.isMe ? 'you' : '';
+                return `
+                    <div class="table-row ${youClass}">
+                        <span class="${rankClass}">#${i + 1}</span>
+                        <span>${p.nick} ${p.isMe ? '(Вы)' : ''}</span>
+                        <span style="color:#ffcc00;">${p.score}</span>
+                        <span>${p.wins}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderProfile() {
+            const skin = getActiveSkin();
+            document.getElementById('profileSkin').style.background = skin.color;
+            document.getElementById('profileName').textContent = userData.nick;
+            document.getElementById('profileId').textContent = '#' + Math.random().toString(36).substr(2, 8)
+                .toUpperCase();
+            document.getElementById('profileKills').textContent = userData.kills;
+            document.getElementById('profileDeaths').textContent = userData.deaths;
+            document.getElementById('profileWins').textContent = userData.wins;
+            document.getElementById('profileCoins').textContent = userData.coins;
+
+            document.getElementById('mySkins').innerHTML = userData.ownedSkins.map(sid => {
+                const s = getSkinById(sid);
+                const active = userData.activeSkin === sid;
+                return `
+                    <div class="shop-item ${active ? 'owned' : ''}" onclick="equipSkin('${sid}')">
+                        <div class="shop-preview" style="background:${s.color};${active?'border-color:#ffcc00;box-shadow:0 0 10px rgba(255,204,0,0.5);':''}"></div>
+                        <div class="shop-name">${s.name} ${active ? '✅' : ''}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateAllCoins() {
+            document.getElementById('coinsDisplay').textContent = userData.coins;
+            const shopBal = document.getElementById('shopBalance');
+            if (shopBal) shopBal.textContent = userData.coins;
+            const caseBal = document.getElementById('caseBalance');
+            if (caseBal) caseBal.textContent = userData.coins;
+            const profCoins = document.getElementById('profileCoins');
+            if (profCoins) profCoins.textContent = userData.coins;
+        }
+
+        // ============ МОДАЛКА НИКА ============
+        function showNickModal() {
+            document.getElementById('nickModal').style.display = 'flex';
+            document.getElementById('nickInput').value = userData.nick;
+        }
+
+        function changeNick() {
+            const input = document.getElementById('nickInput');
+            const newNick = input.value.trim();
+            if (newNick.length < 2 || newNick.length > 16) {
+                alert('Ник должен быть от 2 до 16 символов');
+                return;
+            }
+            const oldNick = userData.nick;
+            userData.nick = newNick;
+            saveData(userData);
+            document.getElementById('nickModal').style.display = 'none';
+            renderProfile();
+            addChat('СИСТЕМА', `${oldNick} сменил ник на ${newNick}`, true);
+        }
+
+        document.getElementById('nickModal').addEventListener('click', function(e) {
+            if (e.target === this) this.style.display = 'none';
+        });
+
+        // ============ ЧАТ ============
+        function sendChat() {
+            const input = document.getElementById('chatText');
+            const msg = input.value.trim();
+            if (!msg) return;
+            addChat(userData.nick, msg);
+            input.value = '';
+        }
+
+        document.getElementById('chatText')?.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') sendChat();
+        });
+
+        // ============ ИГРА ============
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = 800,
+            H = 450;
+        canvas.width = W;
+        canvas.height = H;
+
+        let gamePlayer, enemies, bullets, particles, pickups;
+        let gameScore, wave, waveTimer, enemiesLeft, gameOver, gameActive;
+        let keys = {},
+            mouseDown = false;
+        let shootCd = 0,
+            reloading = false,
+            reloadCd = 0;
+        let screenShake = 0;
+
+        class GamePlayer {
+            constructor() {
+                this.x = W / 2;
+                this.y = H / 2;
+                this.r = 14;
+                this.speed = 3.5;
+                this.hp = 100;
+                this.maxHp = 100;
+                this.ammo = 30;
+                this.maxAmmo = 30;
+                this.reserve = 90;
+                this.angle = 0;
+                this.skin = getActiveSkin().color;
+            }
+            update() {
+                let dx = 0,
+                    dy = 0;
+                if (keys['ArrowLeft'] || keys['KeyA']) dx = -1;
+                if (keys['ArrowRight'] || keys['KeyD']) dx = 1;
+                if (keys['ArrowUp'] || keys['KeyW']) dy = -1;
+                if (keys['ArrowDown'] || keys['KeyS']) dy = 1;
+                if (dx && dy) { dx *= 0.707;
+                    dy *= 0.707; }
+                this.x += dx * this.speed;
+                this.y += dy * this.speed;
+                this.x = Math.max(this.r, Math.min(W - this.r, this.x));
+                this.y = Math.max(this.r, Math.min(H - this.r, this.y));
+                if (enemies.length > 0) {
+                    const n = enemies[0];
+                    this.angle = Math.atan2(n.y - this.y, n.x - this.x);
+                }
+            }
+            shoot() {
+                if (this.ammo > 0 && !reloading && shootCd <= 0) {
+                    this.ammo--;
+                    shootCd = 8;
+                    screenShake = 3;
+                    const spread = (Math.random() - 0.5) * 0.15;
+                    const a = this.angle + spread;
+                    const bx = this.x + Math.cos(a) * 22;
+                    const by = this.y + Math.sin(a) * 22;
+                    bullets.push({ x: bx, y: by, vx: Math.cos(a) * 14, vy: Math.sin(a) * 14, dmg: 30, life: 50 });
+                    if (this.ammo === 0 && this.reserve > 0) this.reload();
+                }
+            }
+            reload() {
+                if (!reloading && this.reserve > 0) { reloading = true;
+                    reloadCd = 40; }
+            }
+            takeDmg(d) {
+                this.hp -= d;
+                screenShake = 5;
+                if (this.hp <= 0) { this.hp = 0;
+                    endGame(); }
+            }
+            draw(ctx) {
+                ctx.fillStyle = this.skin;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+                const gx = this.x + Math.cos(this.angle) * 22;
+                const gy = this.y + Math.sin(this.angle) * 22;
+                ctx.strokeStyle = '#333';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(gx, gy);
+                ctx.stroke();
+            }
+        }
+
+        class Enemy {
+            constructor(x, y, type) {
+                this.x = x;
+                this.y = y;
+                this.type = type || 'norm';
+                this.hp = type === 'heavy' ? 80 : 40;
+                this.spd = type === 'fast' ? 2.5 : (type === 'heavy' ? 0.9 : 1.5);
+                this.r = type === 'heavy' ? 16 : 12;
+                this.dmg = type === 'heavy' ? 20 : 10;
+                this.color = type === 'heavy' ? '#8b1a1a' : (type === 'fast' ? '#cc4400' : '#aa2222');
+                this.atkCd = 0;
+            }
+            update() {
+                const dx = gamePlayer.x - this.x;
+                const dy = gamePlayer.y - this.y;
+                const d = Math.hypot(dx, dy) || 1;
+                this.x += (dx / d) * this.spd;
+                this.y += (dy / d) * this.spd;
+                this.atkCd--;
+                if (d < 35 && this.atkCd <= 0) { this.atkCd = 35;
+                    gamePlayer.takeDmg(this.dmg); }
+            }
+            draw(ctx) {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function spawnWave() {
+            wave++;
+            const count = 3 + wave * 2;
+            enemiesLeft = count;
+            for (let i = 0; i < count; i++) {
+                let type = 'norm';
+                if (wave >= 3 && Math.random() < 0.3) type = 'heavy';
+                if (wave >= 2 && Math.random() < 0.35) type = 'fast';
+                const side = Math.floor(Math.random() * 4);
+                let x, y;
+                switch (side) {
+                    case 0:
+                        x = Math.random() * W;
+                        y = -20;
+                        break;
+                    case 1:
+                        x = Math.random() * W;
+                        y = H + 20;
+                        break;
+                    case 2:
+                        x = -20;
+                        y = Math.random() * H;
+                        break;
+                    case 3:
+                        x = W + 20;
+                        y = Math.random() * H;
+                        break;
+                }
+                enemies.push(new Enemy(x, y, type));
+            }
+        }
+
+        function endGame() {
+            gameOver = true;
+            gameActive = false;
+            userData.deaths++;
+            userData.coins += gameScore * 2;
+            saveData(userData);
+            updateAllCoins();
+            document.getElementById('finalKills').textContent = gameScore;
+            document.getElementById('finalWave').textContent = wave;
+            document.getElementById('gameOverOverlay').classList.add('show');
+        }
+
+        function restartGame() {
+            gamePlayer = new GamePlayer();
+            enemies = [];
+            bullets = [];
+            particles = [];
+            pickups = [];
+            gameScore = 0;
+            wave = 0;
+            waveTimer = 0;
+            enemiesLeft = 0;
+            gameOver = false;
+            gameActive = true;
+            shootCd = 0;
+            reloading = false;
+            reloadCd = 0;
+            screenShake = 0;
+            gamePlayer.skin = getActiveSkin().color;
+            document.getElementById('gameOverOverlay').classList.remove('show');
+            spawnWave();
+        }
+
+        function initGame() {
+            if (!gameActive) {
+                restartGame();
+            }
+        }
+
+        function updateGameHUD() {
+            if (!gameActive) return;
+            document.getElementById('gameHealthFill').style.width = (gamePlayer.hp / gamePlayer.maxHp * 100) + '%';
+            document.getElementById('gameScore').textContent =
+                `Волна: ${wave} | Убито: ${gameScore} | Патроны: ${gamePlayer.ammo}/${gamePlayer.reserve}`;
+        }
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, W, H);
+
+            if (gameActive && !gameOver) {
+                gamePlayer.update();
+                if (reloading) { reloadCd--; if (reloadCd <= 0) { const n = Math.min(gamePlayer.maxAmmo - gamePlayer
+                            .ammo, gamePlayer.reserve);
+                        gamePlayer.ammo += n;
+                        gamePlayer.reserve -= n;
+                        reloading = false; } }
+                if (shootCd > 0) shootCd--;
+                if (mouseDown && !reloading) gamePlayer.shoot();
+
+                enemies.forEach(e => e.update());
+                bullets = bullets.filter(b => {
+                    b.x += b.vx;
+                    b.y += b.vy;
+                    b.life--;
+                    for (let i = enemies.length - 1; i >= 0; i--) {
+                        if (Math.hypot(b.x - enemies[i].x, b.y - enemies[i].y) < enemies[i].r + 3) {
+                            enemies[i].hp -= b.dmg;
+                            if (enemies[i].hp <= 0) {
+                                enemies.splice(i, 1);
+                                enemiesLeft--;
+                                gameScore++;
+                                userData.kills++;
+                                userData.coins += 5;
+                                saveData(userData);
+                            }
+                            return false;
+                        }
+                    }
+                    return b.life > 0 && b.x > 0 && b.x < W && b.y > 0 && b.y < H;
+                });
+
+                if (screenShake > 0) screenShake *= 0.85;
+                if (enemiesLeft <= 0 && enemies.length === 0) { waveTimer--; if (waveTimer <= 0) spawnWave(); }
+                updateGameHUD();
+            }
+
+            // Фон
+            ctx.fillStyle = '#1a1a28';
+            ctx.fillRect(0, 0, W, H);
+            ctx.strokeStyle = '#252540';
+            for (let x = 0; x < W; x += 40) { ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, H);
+                ctx.stroke(); }
+
+            if (gameActive) {
+                enemies.forEach(e => e.draw(ctx));
+                if (!gameOver) gamePlayer.draw(ctx);
+                ctx.fillStyle = '#ffcc44';
+                bullets.forEach(b => ctx.fillRect(b.x - 1, b.y - 1, 2, 2));
+            }
+
+            // Прицел
+            if (gameActive && !gameOver) {
+                const ax = gamePlayer.x + Math.cos(gamePlayer.angle) * 40;
+                const ay = gamePlayer.y + Math.sin(gamePlayer.angle) * 40;
+                ctx.strokeStyle = '#f00';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(ax, ay, 5, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Управление игрой
+        document.addEventListener('keydown', e => { keys[e.code] = true; if (e.code === 'Space') e.preventDefault(); });
+        document.addEventListener('keyup', e => { keys[e.code] = false; });
+
+        document.getElementById('gUp').addEventListener('pointerdown', e => { e.preventDefault();
+            keys['ArrowUp'] = true; });
+        document.getElementById('gUp').addEventListener('pointerup', () => { keys['ArrowUp'] = false; });
+        document.getElementById('gDown').addEventListener('pointerdown', e => { e.preventDefault();
+            keys['ArrowDown'] = true; });
+        document.getElementById('gDown').addEventListener('pointerup', () => { keys['ArrowDown'] = false; });
+        document.getElementById('gLeft').addEventListener('pointerdown', e => { e.preventDefault();
+            keys['ArrowLeft'] = true; });
+        document.getElementById('gLeft').addEventListener('pointerup', () => { keys['ArrowLeft'] = false; });
+        document.getElementById('gRight').addEventListener('pointerdown', e => { e.preventDefault();
+            keys['ArrowRight'] = true; });
+        document.getElementById('gRight').addEventListener('pointerup', () => { keys['ArrowRight'] = false; });
+
+        document.getElementById('gameShootBtn').addEventListener('pointerdown', e => { e.preventDefault();
+            mouseDown = true; });
+        document.getElementById('gameShootBtn').addEventListener('pointerup', () => { mouseDown = false; });
+
+        canvas.addEventListener('pointerdown', () => { if (gameActive && !gameOver) mouseDown = true; });
+        canvas.addEventListener('pointerup', () => { mouseDown = false; });
+
+        // ============ ЗАПУСК ============
+        function init() {
+            updateAllCoins();
+            renderChat();
+            addChat('СИСТЕМА', 'Добро пожаловать на Gerwuk.GG! Используйте промокод GERWUK2024 для 100 монет.', true);
+
+            // Инициализация игры
+            gamePlayer = new GamePlayer();
+            enemies = [];
+            bullets = [];
+            particles = [];
+            pickups = [];
+            gameScore = 0;
+            wave = 0;
+            waveTimer = 0;
+            enemiesLeft = 0;
+            gameOver = false;
+            gameActive = false;
+
+            gameLoop();
+            updateGameHUD();
+        }
+
+        // Обновление онлайна на главной
+        setInterval(() => {
+            const online = 800 + Math.floor(Math.random() * 150);
+            const el = document.getElementById('homeOnline');
+            if (el) el.textContent = online;
+        }, 5000);
+
+        init();
+        console.log('🎮 Gerwuk.GG - Сайт запущен!');
+        console.log('👤 Ваш ник:', userData.nick);
+        console.log('🪙 Баланс:', userData.coins, 'монет');
+    </script>
+</body>
+</html>
